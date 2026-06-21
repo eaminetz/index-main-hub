@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日常查询 · 对照参考 · 延伸阅读 | lottery 信息页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5f5f0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #2c2c2c;
+            line-height: 1.6;
+            padding: 2rem 1.2rem;
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* 柔性卡片网格 */
+        .cards-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e0d8;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.03);
+            padding: 2rem 1.8rem;
+            transition: box-shadow 0.2s ease, transform 0.1s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .hero-card {
+            background: #fafaf7;
+            border: 1px solid #dddcd4;
+            text-align: center;
+            padding: 2.8rem 2rem;
+        }
+
+        .hero-card h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #2b2b28;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-card p {
+            font-size: 1.1rem;
+            color: #4f4f4a;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 450;
+            margin-bottom: 1.4rem;
+            color: #383833;
+            border-bottom: 1px solid #eae8e0;
+            padding-bottom: 0.45rem;
+            display: inline-block;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin: 1.5rem 0 0.6rem;
+        }
+
+        .feature-item {
+            background: #fbfbf8;
+            padding: 1.2rem 1.2rem 1.2rem 1.6rem;
+            border-left: 3px solid #c9c6bc;
+            border-radius: 0 14px 14px 0;
+        }
+
+        .feature-item strong {
+            display: block;
+            font-weight: 550;
+            color: #3a3a34;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-item p {
+            font-size: 0.95rem;
+            color: #4e4e48;
+            margin: 0;
+        }
+
+        .scenario-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.6rem;
+            margin: 1.2rem 0 0.2rem;
+        }
+
+        .scenario-list li {
+            font-size: 0.98rem;
+            color: #3d3d38;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .scenario-list li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            font-weight: 600;
+            color: #989488;
+        }
+
+        .note-box {
+            background: #f4f3ee;
+            border-radius: 18px;
+            padding: 1.5rem 1.8rem;
+            margin: 1.8rem 0 0;
+            border: 1px solid #e1dfd6;
+        }
+
+        .faq-item {
+            margin-top: 1.2rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px dashed #dddcd2;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 500;
+            color: #2f2f2b;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-a {
+            color: #51514a;
+            font-size: 0.95rem;
+            margin-left: 0.8rem;
+        }
+
+        .link-sentence {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.6rem 2rem;
+            text-align: center;
+            border: 1px solid #dddcd4;
+            font-size: 1.1rem;
+        }
+
+        .link-sentence a {
+            color: #3c5a6b;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #b7c6d0;
+            transition: border-color 0.15s;
+        }
+
+        .link-sentence a:hover {
+            border-bottom-color: #2d4c5e;
+            color: #1f3d4f;
+        }
+
+        .footnote {
+            margin-top: 2.4rem;
+            font-size: 0.85rem;
+            color: #7a7a72;
+            text-align: center;
+            border-top: 1px solid #e2e0d8;
+            padding-top: 1.6rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body {
+                padding: 1.2rem 0.8rem;
+            }
+
+            .card {
+                padding: 1.6rem 1.2rem;
+                border-radius: 20px;
+            }
+
+            .hero-card h1 {
+                font-size: 1.8rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            .scenario-list {
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+
+            .link-sentence {
+                font-size: 1rem;
+                padding: 1.2rem 1rem;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .feature-grid {
+                gap: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="cards-grid">
+
+            <!-- hero 卡片：温和引入 -->
+            <div class="card hero-card">
+                <h1>日常查询 · 对照 · 延伸</h1>
+                <p>一个围绕 lottery 信息展开的轻量参考页，用于快速对照、辅助理解与日常浏览。</p>
+            </div>
+
+            <!-- 介绍 + 亮点卡片 -->
+            <div class="card">
+                <div class="section-title">摘要与定位</div>
+                <p style="margin-bottom:1.2rem;">本页面向对 lottery 信息有常规查阅需求的用户，提供结构化的要点聚合。内容聚焦于常见类型、基本规则与发布节奏，不包含预测或保证性表述，适合作为背景了解或随手查阅的起点。</p>
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <strong>结构化对照</strong>
+                        <p>将主要 lottery 种类、时间节点与特点并排展示，便于横向对比与记忆。</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>轻量延伸阅读</strong>
+                        <p>每个主题附简短说明，帮助快速建立上下文，避免信息过载。</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>日常友好</strong>
+                        <p>排版疏朗，重点突出，适合在碎片时间扫读或作为查询辅助。</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>无倾向信息</strong>
+                        <p>仅陈列公开常识与通用流程，不涉及任何建议或诱导。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 使用场景卡片 -->
+            <div class="card">
+                <div class="section-title">常见使用场景</div>
+                <ul class="scenario-list">
+                    <li>了解不同 lottery 的基本玩法与开奖频率</li>
+                    <li>对照某类 lottery 的规则说明，用于个人笔记或学习</li>
+                    <li>日常浏览时随手查阅相关术语或时间安排</li>
+                    <li>需要向他人简要说明 lottery 运作方式时作为参考</li>
+                    <li>延伸了解行业通用流程与责任提示</li>
+                </ul>
+                <div class="note-box">
+                    <strong style="display:block;font-weight:500;margin-bottom:0.3rem;">使用建议</strong>
+                    建议将本页作为辅助资料，与官方公告或权威渠道交叉验证。所有内容均基于常见模式总结，具体规则以实际发行机构公布为准。
+                </div>
+            </div>
+
+            <!-- FAQ 摘要卡片：可信但克制的提示 -->
+            <div class="card">
+                <div class="section-title">常见疑问 · 简要说明</div>
+                <div class="faq-item">
+                    <div class="faq-q">Q: 这里提供开奖结果或预测吗？</div>
+                    <div class="faq-a">不提供。本页仅概述类型、规则与节奏，所有结果应当以官方渠道为准。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Q: 内容是否定期更新？</div>
+                    <div class="faq-a">页面内容基于稳定常识，不追踪实时变动。如需最新信息，建议直接访问相关权威来源。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Q: 为什么强调「不诱导」？</div>
+                    <div class="faq-a">lottery 涉及概率与风险，任何夸大或保证都可能引发误解。本页坚持事实表述，不引导任何行为。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Q: 是否有延伸阅读的推荐？</div>
+                    <div class="faq-a">你可以通过 <a href="https://index-main-lottery.com" style="color:#3c5a6b;text-decoration:underline;border:none;font-weight:400;">lottery</a> 了解更全面的背景框架，再结合所在地的官方公告做深入对照。</div>
+                </div>
+            </div>
+
+            <!-- 嵌入自然链接的句子卡片 -->
+            <div class="link-sentence">
+                <p style="margin-bottom:0.3rem;">如果你想进一步浏览更完整的分类与说明，可以参考主站 <a href="https://index-main-lottery.com">lottery</a> 的概述页面，那里提供了另一种组织视角。</p>
+                <p style="font-size:0.9rem;color:#6b6b63;margin-top:0.6rem;">本页内容独立，与主站无绑定关系。</p>
+            </div>
+
+            <!-- 尾部提示 -->
+            <div class="footnote">
+                保持理性 · 量力而行 · 信息仅供参考
+            </div>
+        </div>
+    </div>
+</body>
+</html>
